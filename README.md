@@ -1,73 +1,82 @@
-# Welcome to your Lovable project
+# ParcelFlow - Система управления посылками
 
-## Project info
+Веб-приложение для управления посылками с поддержкой трех ролей: клиент, логист и администратор.
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+## 🚀 Возможности
 
-## How can I edit this code?
+- **Клиент**: Создание посылок, загрузка документов, отслеживание статуса
+- **Логист**: Получение назначений, подтверждение получения, загрузка фото доставки  
+- **Админ**: Управление пользователями, назначение логистов, контроль процесса
 
-There are several ways of editing your application.
+## 🛠 Технологии
 
-**Use Lovable**
+- **Frontend**: React 18, TypeScript, Vite
+- **UI**: Tailwind CSS, Radix UI, shadcn/ui
+- **Backend**: Supabase (PostgreSQL, Auth, Storage)
+- **Деплой**: GitHub Pages
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
+## 📦 Установка и запуск
 
-Changes made via Lovable will be committed automatically to this repo.
+```bash
+# Клонирование репозитория
+git clone https://github.com/username/parcelflow.git
+cd parcelflow
 
-**Use your preferred IDE**
+# Установка зависимостей
+npm install
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
-
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
+# Запуск в режиме разработки
 npm run dev
+
+# Сборка для продакшена
+npm run build
+
+# Деплой на GitHub Pages
+npm run deploy
 ```
 
-**Edit a file directly in GitHub**
+## 🌐 Деплой на GitHub Pages
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+1. **Форкните репозиторий** или создайте новый на GitHub
+2. **Обновите настройки** в `package.json`:
+   ```json
+   {
+     "homepage": "https://ваш-username.github.io/parcelflow"
+   }
+   ```
+3. **Обновите base path** в `vite.config.ts` если нужно
+4. **Запушьте код** в ветку `main` или `master`
+5. **GitHub Actions** автоматически соберет и задеплоит приложение
+6. **Включите GitHub Pages** в настройках репозитория (Settings → Pages → Source: gh-pages branch)
 
-**Use GitHub Codespaces**
+## ⚙️ Настройка окружения
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+Создайте файл `.env` с переменными Supabase:
 
-## What technologies are used for this project?
+```env
+VITE_SUPABASE_URL=your_supabase_url
+VITE_SUPABASE_PUBLISHABLE_KEY=your_supabase_anon_key
+VITE_SUPABASE_PROJECT_ID=your_project_id
+```
 
-This project is built with:
+## 🗄️ База данных
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+Проект использует Supabase с настроенными:
+- Таблицами для пользователей, посылок, уведомлений
+- RLS политиками безопасности
+- Триггерами и функциями
+- Хранилищем файлов
 
-## How can I deploy this project?
+## 🔧 Разработка
 
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
+```bash
+# Линтинг
+npm run lint
 
-## Can I connect a custom domain to my Lovable project?
+# Предварительный просмотр сборки
+npm run preview
+```
 
-Yes, you can!
+## 📝 Лицензия
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+MIT License

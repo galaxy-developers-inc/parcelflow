@@ -25,20 +25,30 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const fetchProfile = async (userId: string) => {
     try {
-      const { data, error } = await supabase
-        .from('profiles')
-        .select('*')
-        .eq('id', userId)
-        .single();
-
-      if (error) {
-        console.error('Error fetching profile:', error);
+      // Временное решение: создаем профиль из auth данных, избегая RLS рекурсии
+      const { data: { user }, error: authError } = await supabase.auth.getUser();
+      
+      if (authError || !user || user.id !== userId) {
+        console.error('Auth error or user mismatch:', authError);
         return null;
       }
 
-      return data as Profile;
+      // Создаем профиль из метаданных пользователя
+      const profile: Profile = {
+        id: userId,
+        email: user.email || '',
+        role: (user.user_metadata?.role as UserRole) || 'client',
+        full_name: user.user_metadata?.full_name || '',
+        phone: user.user_metadata?.phone || null,
+        is_active: true,
+        created_at: user.created_at,
+        updated_at: user.updated_at || user.created_at
+      };
+
+      console.log('Created profile from auth metadata:', profile);
+      return profile;
     } catch (error) {
-      console.error('Error fetching profile:', error);
+      console.error('Error creating profile from auth:', error);
       return null;
     }
   };
