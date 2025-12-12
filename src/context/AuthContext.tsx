@@ -25,7 +25,21 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const fetchProfile = async (userId: string) => {
     try {
-      // Временное решение: создаем профиль из auth данных, избегая RLS рекурсии
+      // Сначала попробуем получить профиль из базы данных
+      const { data, error } = await supabase
+        .from('profiles')
+        .select('*')
+        .eq('id', userId)
+        .single();
+
+      if (data && !error) {
+        console.log('Profile fetched from database:', data);
+        return data as Profile;
+      }
+
+      console.log('Profile not found in DB or RLS error, creating from auth metadata:', error);
+
+      // Если не получилось (RLS ошибка), создаем из auth данных
       const { data: { user }, error: authError } = await supabase.auth.getUser();
       
       if (authError || !user || user.id !== userId) {
@@ -45,10 +59,25 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         updated_at: user.updated_at || user.created_at
       };
 
+      // Попробуем сохранить профиль в базу данных
+      try {
+        const { error: insertError } = await supabase
+          .from('profiles')
+          .upsert(profile);
+        
+        if (!insertError) {
+          console.log('Profile saved to database successfully');
+        } else {
+          console.log('Could not save profile to database (RLS):', insertError);
+        }
+      } catch (insertErr) {
+        console.log('Insert failed, continuing with metadata profile:', insertErr);
+      }
+
       console.log('Created profile from auth metadata:', profile);
       return profile;
     } catch (error) {
-      console.error('Error creating profile from auth:', error);
+      console.error('Error fetching/creating profile:', error);
       return null;
     }
   };
